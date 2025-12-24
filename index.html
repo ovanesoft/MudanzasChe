@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mudanzas Che 🚚 - Te mudamos sin drama</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --amarillo-fulero: #FFD700;
+            --naranja-fuego: #FF6B35;
+            --celeste-argento: #00BFFF;
+            --violeta-loco: #9D4EDD;
+            --verde-mate: #06A77D;
+            --negro: #1a1a1a;
+            --blanco: #FEFEFE;
+        }
+
+        body {
+            font-family: 'Space Mono', monospace;
+            background: var(--negro);
+            color: var(--blanco);
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><text y="20" font-size="20">📦</text></svg>'), auto;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(255, 215, 0, 0.03) 10px,
+                    rgba(255, 215, 0, 0.03) 20px
+                );
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '🚚';
+            position: absolute;
+            font-size: 20rem;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, -50%) rotate(-15deg) translateY(0); }
+            50% { transform: translate(-50%, -50%) rotate(-15deg) translateY(-30px); }
+        }
+
+        h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(3rem, 12vw, 9rem);
+            background: linear-gradient(135deg, var(--amarillo-fulero), var(--naranja-fuego), var(--violeta-loco));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            line-height: 0.9;
+            letter-spacing: -0.05em;
+            animation: glitch 3s infinite;
+            position: relative;
+            z-index: 1;
+            text-transform: uppercase;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translateX(0); }
+            92% { transform: translateX(-3px); }
+            94% { transform: translateX(3px); }
+            96% { transform: translateX(-3px); }
+        }
+
+        .tagline {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--celeste-argento);
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            animation: slideIn 1s ease-out 0.3s both;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            margin-top: 3rem;
+            padding: 1.5rem 3rem;
+            font-size: 1.5rem;
+            font-family: 'Anton', sans-serif;
+            background: var(--naranja-fuego);
+            color: var(--negro);
+            border: 4px solid var(--amarillo-fulero);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            position: relative;
+            z-index: 1;
+            animation: pulse 2s ease infinite, slideIn 1s ease-out 0.6s both;
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .cta-button:hover {
+            background: var(--amarillo-fulero);
+            color: var(--negro);
+            border-color: var(--naranja-fuego);
+            transform: scale(1.1) rotate(-2deg);
+            box-shadow: 0 15px 60px rgba(255, 215, 0, 0.6);
+        }
+
+        .section {
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .section:nth-child(even) {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .section-title {
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            text-align: center;
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, var(--celeste-argento), var(--verde-mate));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(157, 78, 221, 0.1), rgba(6, 167, 125, 0.1));
+            border: 3px solid var(--violeta-loco);
+            padding: 2rem;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            border-color: var(--amarillo-fulero);
+            box-shadow: 0 20px 60px rgba(157, 78, 221, 0.4);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: bounce 2s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .feature-card:nth-child(2) .feature-icon { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) .feature-icon { animation-delay: 0.4s; }
+
+        .feature-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.8rem;
+            color: var(--amarillo-fulero);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .feature-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--blanco);
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            background: linear-gradient(135deg, rgba(0, 191, 255, 0.1), rgba(255, 107, 53, 0.1));
+            border-left: 5px solid var(--celeste-argento);
+            padding: 2rem;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial:hover {
+            transform: translateX(10px);
+            border-left-color: var(--naranja-fuego);
+            background: linear-gradient(135deg, rgba(0, 191, 255, 0.2), rgba(255, 107, 53, 0.2));
+        }
+
+        .testimonial::before {
+            content: '"';
+            font-size: 6rem;
+            font-family: 'Anton', sans-serif;
+            color: var(--violeta-loco);
+            opacity: 0.2;
+            position: absolute;
+            top: -20px;
+            left: 10px;
+        }
+
+        .testimonial-author {
+            margin-top: 1rem;
+            font-weight: 700;
+            color: var(--amarillo-fulero);
+            font-size: 1rem;
+        }
+
+        .footer {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: rgba(255, 215, 0, 0.05);
+            border-top: 3px solid var(--amarillo-fulero);
+        }
+
+        .footer-text {
+            font-size: 1.5rem;
+            color: var(--celeste-argento);
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .whatsapp-button {
+            display: inline-block;
+            padding: 1.5rem 3rem;
+            font-size: 1.8rem;
+            font-family: 'Anton', sans-serif;
+            background: var(--verde-mate);
+            color: var(--blanco);
+            border: 3px solid var(--celeste-argento);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .whatsapp-button:hover {
+            background: var(--celeste-argento);
+            border-color: var(--verde-mate);
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 0 15px 60px rgba(6, 167, 125, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .features,
+            .testimonials {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>MUDANZAS<br>CHE</h1>
+        <p class="tagline">🚚 La mudanza más trucha y confiable del país 📦</p>
+        <button class="cta-button" onclick="document.getElementById('contacto').scrollIntoView({behavior: 'smooth'})">
+            ¡Quiero mudarme YA! 🔥
+        </button>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">¿Por qué somos re cracks?</h2>
+        <div class="features">
+            <div class="feature-card">
+                <span class="feature-icon">💪</span>
+                <h3 class="feature-title">Fuerza Bruta</h3>
+                <p class="feature-text">Levantamos tu heladera llena como si fuera un paquete de puchos. ¿Ese placard que armaste con bronca un domingo? Lo bajamos en 2 minutos sin romper nada (bueno, casi nada).</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🎯</span>
+                <h3 class="feature-title">Sin Vueltas</h3>
+                <p class="feature-text">Te decimos "llego a las 9" y llegamos a las 9. Ninguna de esas boludeces de "entre las 8 y las 18hs". Respetamos tu tiempo porque también odiamos esperar al del cable.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🛡️</span>
+                <h3 class="feature-title">Todo Cubierto</h3>
+                <p class="feature-text">Si se rompe algo, nos hacemos cargo. Tenemos más seguros que un paranoico. Tus cosas están más seguras con nosotros que en tu propia casa (mentira, pero casi).</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">Lo que dice la gilada</h2>
+        <div class="testimonials">
+            <div class="testimonial">
+                <p>Estos pibes son una máquina. Mudaron mi depto en 3 horas y no rompieron ni un vaso. Y eso que tengo 47 plantas. 10/10.</p>
+                <p class="testimonial-author">- Marta, Belgrano (5 estrellas en el cielo)</p>
+            </div>
+            <div class="testimonial">
+                <p>Pensé que mi biblioteca iba a terminar en el Riachuelo pero llegó todo perfecto. Me ayudaron hasta a armar la cama porque soy un desastre con el destornillador. Cracks totales.</p>
+                <p class="testimonial-author">- Gonzalo, Villa Urquiza (ahora duerme en cama)</p>
+            </div>
+            <div class="testimonial">
+                <p>Se fumaron 4 pisos sin ascensor con mis muebles vintage. Ni un quejido. Venían silbando cumbia todo el viaje. Energía infinita estos muchachos.</p>
+                <p class="testimonial-author">- Lucía, Palermo (confirmó que la cumbia da fuerza)</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">¿Qué incluye el servicio?</h2>
+        <div class="features">
+            <div class="feature-card">
+                <span class="feature-icon">📦</span>
+                <h3 class="feature-title">Embalaje Pro</h3>
+                <p class="feature-text">Envolvemos tus cosas mejor que los alfajores Havanna. Nylon burbuja, cartones, cinta, amor. Todo lo necesario para que llegue intacto.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🚛</span>
+                <h3 class="feature-title">Camión Espacioso</h3>
+                <p class="feature-text">Más grande que el ego de un porteño. Entra todo: muebles, cajas, esa bici que nunca usás pero "algún día sí", todo.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🧠</span>
+                <h3 class="feature-title">Asesoramiento Gratis</h3>
+                <p class="feature-text">Te decimos cómo organizar tu mudanza sin volverte loco. Somos como tu amigo que ya se mudó 15 veces y sabe todos los trucos.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="contacto">
+        <div class="footer">
+            <p class="footer-text">Dale, no seas ortiva. Mandanos un mensaje y te hacemos el presupuesto al toque 👇</p>
+            <a href="https://wa.me/5491123456789?text=Hola!%20Quiero%20un%20presupuesto%20para%20mi%20mudanza" class="whatsapp-button">
+                📱 WhatsApp - Contactanos Che!
+            </a>
+            <p style="margin-top: 3rem; opacity: 0.6; font-size: 0.9rem;">
+                MUDANZAS CHE - Moviendo tu vida desde 2010 🚚<br>
+                Capital Federal y GBA - Argentina<br>
+                Hacemos mudanzas, no milagros (pero casi) ✨
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Efecto parallax suave en scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.hero::before');
+            if (parallax) {
+                document.documentElement.style.setProperty('--scroll', scrolled * 0.5 + 'px');
+            }
+        });
+
+        // Animación de entrada para las cards cuando entran en viewport
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.animation = `slideIn 0.6s ease-out forwards`;
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .testimonial').forEach(card => {
+            card.style.opacity = '0';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
